@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Minimalist OS Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+  <!-- Top Menu Bar -->
+  <nav class="menubar">
+    <div class="menubar-left">
+      <div class="nav-item logo dropdown">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+        <ul class="dropdown-menu">
+          <li onclick="app.toggleTheme()">Сменить тему</li>
+          <li onclick="alert('System version 1.0.0')">Об этой системе</li>
+        </ul>
+      </div>
+      <div class="nav-item font-semibold desktop-only">Finder</div>
+      <div class="nav-item dropdown desktop-only">
+        Файл
+        <ul class="dropdown-menu">
+          <li onclick="app.openWindow('profile')">Открыть профиль</li>
+          <li onclick="app.openWindow('cases')">Открыть кейсы</li>
+        </ul>
+      </div>
+      <div class="nav-item dropdown desktop-only">
+        Правка
+        <ul class="dropdown-menu">
+          <li onclick="alert('Функция скопировать пока недоступна')">Копировать</li>
+          <li onclick="alert('Функция вставить пока недоступна')">Вставить</li>
+        </ul>
+      </div>
+      <div class="nav-item dropdown desktop-only">
+        Вид
+        <ul class="dropdown-menu">
+          <li onclick="app.maximizeWindow('profile')">На весь экран (Профиль)</li>
+        </ul>
+      </div>
+      <div class="nav-item desktop-only">Переход</div>
+    </div>
+    <div class="menubar-right">
+      <div class="nav-item theme-toggle" onclick="app.toggleTheme()" title="Переключить тему">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </div>
+      <div class="nav-item text-muted" id="clock">Вс 12:00</div>
+    </div>
+  </nav>
+
+  <!-- Desktop Environment -->
+  <main class="desktop" id="desktop">
+    
+    <!-- Desktop Icons Container -->
+    <div class="icons-container">
+      <div class="desktop-icon" ondblclick="app.openWindow('profile')" onclick="if(window.innerWidth<=768) app.openWindow('profile')">
+        <div class="icon-svg folder-svg">
+          <svg viewBox="0 0 100 100" fill="currentColor">
+            <path d="M10 25 Q10 15 20 15 L40 15 L50 25 L80 25 Q90 25 90 35 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 Z"/>
+          </svg>
+        </div>
+        <span>Профиль</span>
+      </div>
+      <div class="desktop-icon" ondblclick="app.openWindow('cases')" onclick="if(window.innerWidth<=768) app.openWindow('cases')">
+        <div class="icon-svg folder-svg">
+          <svg viewBox="0 0 100 100" fill="currentColor">
+            <path d="M10 25 Q10 15 20 15 L40 15 L50 25 L80 25 Q90 25 90 35 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 Z"/>
+          </svg>
+        </div>
+        <span>Кейсы</span>
+      </div>
+      <div class="desktop-icon" ondblclick="app.openWindow('files')" onclick="if(window.innerWidth<=768) app.openWindow('files')">
+        <div class="icon-svg folder-svg">
+          <svg viewBox="0 0 100 100" fill="currentColor">
+            <path d="M10 25 Q10 15 20 15 L40 15 L50 25 L80 25 Q90 25 90 35 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 Z"/>
+          </svg>
+        </div>
+        <span>Файлы</span>
+      </div>
+    </div>
+
+    <!-- Windows -->
+    
+    <!-- Profile Window -->
+    <div class="mac-window hidden" id="win-profile" style="top: 80px; left: 100px; width: 850px; height: 500px;">
+      <div class="mac-titlebar window-header">
+        <div class="mac-traffic-lights">
+          <button class="win-btn close" onclick="app.closeWindow('profile')"></button>
+          <button class="win-btn minimize" onclick="app.minimizeWindow('profile')"></button>
+          <button class="win-btn maximize" onclick="app.maximizeWindow('profile')"></button>
+        </div>
+        <div class="titlebar-center">
+          <div class="title-text font-semibold">.solutions</div>
+        </div>
+      </div>
+      <div class="mac-pathbar text-muted">
+        <span>Пользователи</span> > <span>Makrustle</span> > <span>Профиль</span> > <span class="active">my id</span>
+      </div>
+      <div class="mac-window-body columns-view">
+        
+        <!-- Column 1 -->
+        <div class="column">
+          <div class="col-item active">
+            <div class="col-item-left"><span class="col-icon">●</span> Профиль</div>
+            <span class="col-arrow">›</span>
+          </div>
+          <div class="col-item">
+            <div class="col-item-left"><span class="col-icon">⊙</span> Ссылки</div>
+            <span class="col-arrow">›</span>
+          </div>
+          <div class="col-item">
+            <div class="col-item-left"><span class="col-icon">▭</span> Карта</div>
+            <span class="col-arrow">›</span>
+          </div>
+          <div class="col-item">
+            <div class="col-item-left"><span class="col-icon">★</span> Навыки</div>
+            <span class="col-arrow">›</span>
+          </div>
+          <div class="col-item">
+            <div class="col-item-left"><span class="col-icon">⭘</span> Файлы</div>
+            <span class="col-arrow">›</span>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="column">
+          <div class="col-item active">
+            <div class="col-item-left"><span class="col-icon">●</span> my id</div>
+            <span class="col-arrow">›</span>
+          </div>
+          <div class="col-item">
+            <div class="col-item-left"><span class="col-icon text-muted">●</span> photo.png</div>
+            <span class="col-arrow">›</span>
+          </div>
+          <div class="col-item">
+            <div class="col-item-left"><span class="col-icon text-muted">●</span> signature.sig</div>
+            <span class="col-arrow">›</span>
+          </div>
+        </div>
+
+        <!-- Column 3 (Preview) -->
+        <div class="column preview-column">
+          <div class="preview-content">
+            <div class="preview-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h3 class="font-semibold">Makrustle</h3>
+            <p class="text-muted text-sm" style="margin-bottom: 32px;">id885</p>
+            
+            <div class="preview-details">
+              <div class="detail-row">
+                <span class="detail-label text-muted">Имя:</span>
+                <span class="detail-value font-semibold">Makrustle</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label text-muted">ID:</span>
+                <span class="detail-value font-semibold">id885</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label text-muted">Роль:</span>
+                <span class="detail-value font-semibold">DESIGNER</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label text-muted">Пол:</span>
+                <span class="detail-value font-semibold">M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Cases Window -->
+    <div class="mac-window hidden" id="win-cases" style="top: 120px; left: 150px; width: 700px; height: 450px;">
+      <div class="mac-titlebar window-header">
+        <div class="mac-traffic-lights">
+          <button class="win-btn close" onclick="app.closeWindow('cases')"></button>
+          <button class="win-btn minimize" onclick="app.minimizeWindow('cases')"></button>
+          <button class="win-btn maximize" onclick="app.maximizeWindow('cases')"></button>
+        </div>
+        <div class="titlebar-center">
+          <div class="title-text font-semibold">Кейсы</div>
+        </div>
+      </div>
+      <div class="mac-pathbar text-muted">
+        <span>Пользователи</span> > <span>Makrustle</span> > <span class="active">Кейсы</span>
+      </div>
+      <div class="mac-window-body bg-white p-4" style="border-radius: 0 0 10px 10px; overflow-y: auto;">
+        <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+          
+          <div style="width: 120px; text-align: center; cursor: pointer;">
+            <div class="icon-svg folder-svg" style="width: 80px; height: 80px; margin: 0 auto 8px auto;">
+              <svg viewBox="0 0 100 100" fill="currentColor"><path d="M10 25 Q10 15 20 15 L40 15 L50 25 L80 25 Q90 25 90 35 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 Z"/></svg>
+            </div>
+            <span style="font-size: 13px;">Brand Identity</span>
+          </div>
+
+          <div style="width: 120px; text-align: center; cursor: pointer;">
+            <div class="icon-svg folder-svg" style="width: 80px; height: 80px; margin: 0 auto 8px auto;">
+              <svg viewBox="0 0 100 100" fill="currentColor"><path d="M10 25 Q10 15 20 15 L40 15 L50 25 L80 25 Q90 25 90 35 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 Z"/></svg>
+            </div>
+            <span style="font-size: 13px;">Solu.id App</span>
+          </div>
+
+          <div style="width: 120px; text-align: center; cursor: pointer;">
+            <div class="icon-svg folder-svg" style="width: 80px; height: 80px; margin: 0 auto 8px auto;">
+              <svg viewBox="0 0 100 100" fill="currentColor"><path d="M10 25 Q10 15 20 15 L40 15 L50 25 L80 25 Q90 25 90 35 L90 80 Q90 90 80 90 L20 90 Q10 90 10 80 Z"/></svg>
+            </div>
+            <span style="font-size: 13px;">Web Redesign</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
